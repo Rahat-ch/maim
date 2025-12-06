@@ -1,8 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* AIM Classic Colors */
+  --aim-teal: #008080;
+  --aim-title-blue-dark: #000080;
+  --aim-title-blue-light: #1084d0;
+  --aim-gray: #d4d0c8;
+  --aim-gray-dark: #808080;
+  --aim-white: #ffffff;
+  --aim-black: #000000;
+  --aim-yellow: #ffcc00;
+  --aim-blue-text: #000080;
+
+  /* 3D Border Colors */
+  --aim-border-light: #ffffff;
+  --aim-border-dark: #404040;
+  --aim-border-shadow: #808080;
+
+  /* Status Colors */
+  --aim-online: #000000;
+  --aim-offline: #808080;
+  --aim-away: #808080;
+
+  --background: var(--aim-teal);
+  --foreground: #000000;
 }
 
 @theme inline {
@@ -12,15 +33,209 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--aim-teal);
+  color: var(--foreground);
+  font-family: "Tahoma", "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* AIM Window Styles */
+.aim-window {
+  background: var(--aim-gray);
+  border: 2px solid;
+  border-color: var(--aim-border-light) var(--aim-border-dark) var(--aim-border-dark) var(--aim-border-light);
+  box-shadow: 1px 1px 0 var(--aim-border-shadow);
+}
+
+.aim-window-title {
+  background: linear-gradient(180deg, var(--aim-title-blue-light) 0%, var(--aim-title-blue-dark) 100%);
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 3px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.aim-window-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.aim-window-btn {
+  width: 16px;
+  height: 14px;
+  background: var(--aim-gray);
+  border: 1px solid;
+  border-color: var(--aim-border-light) var(--aim-border-dark) var(--aim-border-dark) var(--aim-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.aim-window-btn:active {
+  border-color: var(--aim-border-dark) var(--aim-border-light) var(--aim-border-light) var(--aim-border-dark);
+}
+
+.aim-inset {
+  background: var(--aim-white);
+  border: 2px solid;
+  border-color: var(--aim-border-shadow) var(--aim-border-light) var(--aim-border-light) var(--aim-border-shadow);
+}
+
+.aim-outset {
+  border: 2px solid;
+  border-color: var(--aim-border-light) var(--aim-border-dark) var(--aim-border-dark) var(--aim-border-light);
+}
+
+/* AIM Button */
+.aim-button {
+  background: var(--aim-gray);
+  border: 2px solid;
+  border-color: var(--aim-border-light) var(--aim-border-dark) var(--aim-border-dark) var(--aim-border-light);
+  padding: 4px 16px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 75px;
+}
+
+.aim-button:active {
+  border-color: var(--aim-border-dark) var(--aim-border-light) var(--aim-border-light) var(--aim-border-dark);
+  padding: 5px 15px 3px 17px;
+}
+
+.aim-button:focus {
+  outline: 1px dotted var(--aim-black);
+  outline-offset: -4px;
+}
+
+.aim-button-primary {
+  font-weight: bold;
+}
+
+/* AIM Input */
+.aim-input {
+  background: var(--aim-white);
+  border: 2px solid;
+  border-color: var(--aim-border-shadow) var(--aim-border-light) var(--aim-border-light) var(--aim-border-shadow);
+  padding: 3px 4px;
+  font-size: 11px;
+  font-family: inherit;
+}
+
+.aim-input:focus {
+  outline: none;
+}
+
+/* AIM Select/Dropdown */
+.aim-select {
+  background: var(--aim-white);
+  border: 2px solid;
+  border-color: var(--aim-border-shadow) var(--aim-border-light) var(--aim-border-light) var(--aim-border-shadow);
+  padding: 2px 4px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* AIM Checkbox */
+.aim-checkbox {
+  width: 13px;
+  height: 13px;
+  accent-color: var(--aim-black);
+}
+
+/* AIM Menu Bar */
+.aim-menubar {
+  background: var(--aim-gray);
+  border-bottom: 1px solid var(--aim-border-shadow);
+  padding: 2px 4px;
+  font-size: 11px;
+}
+
+.aim-menubar-item {
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.aim-menubar-item:hover {
+  background: var(--aim-title-blue-dark);
+  color: white;
+}
+
+/* AIM Tabs */
+.aim-tab {
+  background: var(--aim-gray);
+  border: 1px solid var(--aim-border-shadow);
+  border-bottom: none;
+  padding: 4px 12px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.aim-tab-active {
+  background: var(--aim-white);
+  border-bottom: 1px solid var(--aim-white);
+  font-weight: bold;
+}
+
+/* AIM Ticker */
+.aim-ticker {
+  background: var(--aim-yellow);
+  color: var(--aim-black);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Buddy List Styles */
+.buddy-group-header {
+  background: linear-gradient(180deg, #e8e8e8 0%, #d0d0d0 100%);
+  padding: 2px 4px;
+  font-weight: bold;
+  font-size: 11px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--aim-border-shadow);
+}
+
+.buddy-item {
+  padding: 1px 4px 1px 16px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.buddy-item:hover {
+  background: var(--aim-title-blue-dark);
+  color: white;
+}
+
+.buddy-online {
+  font-weight: bold;
+  color: var(--aim-online);
+}
+
+.buddy-offline {
+  font-style: italic;
+  color: var(--aim-offline);
+}
+
+.buddy-away {
+  font-style: italic;
+  color: var(--aim-away);
+}
+
+.buddy-status {
+  color: var(--aim-gray-dark);
+  font-size: 10px;
+  margin-left: 4px;
 }
